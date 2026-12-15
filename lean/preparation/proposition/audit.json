@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty failure set permits N = 0. A failure on row n = N violates the goal because the threshold is inclusive.",
+      "clause": "uniform-row-threshold",
+      "conclusion": "Finite failure sets give a common threshold by taking one more than the largest exceptional row. Conversely the failures lie in a finite union of finite rows.",
+      "definitions": "A failure is one eligible triple whose binomial gcd has no prime divisor strictly larger than the smaller index.",
+      "dependencies": "Every row has only finitely many natural-number index pairs because both indices are bounded by the same row number.",
+      "hypotheses": "The row test is inclusive, N ≤ n, together with the inherited half-row inequalities and the printed i ≥ 4 cutoff.",
+      "nonvacuity": "Rows n ≥ 10 each contain at least the pair i = 4 and j = 5, so a threshold still leaves infinitely many eligible triples to check.",
+      "quantifiers": "The existential N comes before the universal n, i and j. Its value is common to every admissible pair and row, and the prime can vary with the triple.",
+      "scope_and_credit": "The eventual quantifier formalizes Erdős and Szekeres's statement about incidental exceptions on printed p. 98. https://users.renyi.hu/~p_erdos/1978-46.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value i = 4 is included. The published examples at i = 2 and i = 3 lie outside the domain. The example at (28,5,14) lies inside.",
+      "clause": "natural-number-domain-and-lower-index",
+      "conclusion": "The eventual strict-bound claim covers all pairs of allowed indices with the smaller index at least four.",
+      "definitions": "The lower index is i, the smaller of the two indices because i < j is a separate premise.",
+      "dependencies": "The cutoff follows from the explicit i ≥ 4 sentence in the exceptions discussion on p. 98, read together with the half-row convention and (5) on p. 97.",
+      "hypotheses": "The lower index cutoff in the source sentence about incidental exceptions is i ≥ 4, expressed by 4 ≤ i.",
+      "nonvacuity": "The first admissible row is n = 10 with the pair (4,5). The reported failure on row 28 tests the selected cutoff directly.",
+      "quantifiers": "The universal natural-number indices vary independently subject to admissibility. The same cutoff applies in every row.",
+      "scope_and_credit": "The p. 98 restriction preserves the authors' distinct discussion of lower indices. The fixed Formal Conjectures strict variant ranges from i = 1. https://users.renyi.hu/~p_erdos/1978-46.pdf#page=2 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/699.lean#L78-L88",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 10 the index j = 5 lies exactly at the endpoint. For n = 11 the integer endpoint is again j = 5. The case i = j is excluded.",
+      "clause": "ordered-half-row",
+      "conclusion": "Every ordered pair of distinct indices between the cutoff and the inclusive half-row bound is covered.",
+      "definitions": "Lean's natural-number quotient n / 2 is floor(n/2). For integer j the printed inequality is equivalent to this quotient bound.",
+      "dependencies": "The domain is given on p. 97 before (1) and repeated in Conjecture 1. Only the p. 98 cutoff changes its lower endpoint for this target.",
+      "hypotheses": "The indices are different and ordered by i < j. The larger index may be as large as half the row.",
+      "nonvacuity": "The pair i = 4 and j = 5 meets the half-row bound in every row n ≥ 10. In particular the even and odd endpoint cases both occur.",
+      "quantifiers": "The claim is uniform over all pairs in every admissible row. The indices are quantified after the single row threshold.",
+      "scope_and_credit": "The inclusive half-row convention is due to the authors and is also used in the related E699 index and fixed upstream Lean file. https://users.renyi.hu/~p_erdos/1978-46.pdf#page=1 https://www.erdosproblems.com/699",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality p = i falls short of the strict inequality. For the reported triple (28,5,14), gcd = 1080 and the largest prime factor is exactly 5.",
+      "clause": "strict-prime-witness",
+      "conclusion": "The largest prime factor exceeds i exactly when some prime divisor of the same gcd exceeds i.",
+      "definitions": "Nat.Prime expresses ordinary primality on natural numbers. The source P of the two coefficients is the largest prime factor of their gcd.",
+      "dependencies": "Equation (1) on p. 97 gives gcd > 1 throughout the original half-row domain, so the largest prime factor exists for every selected triple.",
+      "hypotheses": "The strict witness condition is i < p, the written p > i in equation (5). It is imposed only on triples in the thresholded i ≥ 4 range.",
+      "nonvacuity": "For (10,4,5) the prime 7 divides the gcd and exceeds 4. The printed row 28 example gives a genuine allowed failure before N.",
+      "quantifiers": "For each admissible triple above the row threshold, an existential prime witness is chosen for that triple.",
+      "scope_and_credit": "Palomar v1 proves the non-strict conclusion p ≥ i under j² < n. This proves a restricted case of (4). https://users.renyi.hu/~p_erdos/1978-46.pdf#page=1 https://github.com/Paulee314/erdos699-lean/blob/814f545f5f6475786aa5a04e4e795a25cda3670c/Challenge.lean#L42-L52 https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-27-000020&version=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (28,5,14) the gcd factors as 2³ × 3³ × 5. Its prime divisors all fail p > 5, including the prime 5 itself.",
+      "clause": "prime-divides-binomial-gcd",
+      "conclusion": "Dividing their gcd is equivalent to dividing both coefficients. The same prime must also satisfy the strict bound.",
+      "definitions": "The manuscript's two binomial coefficients are Nat.choose n i and Nat.choose n j. Nat.gcd computes their greatest common divisor.",
+      "dependencies": "This uses the standard divisor property of gcd and the definition of P before (4). The growth question after (3) concerns the size of the entire gcd.",
+      "hypotheses": "The admissibility premises put i and j within the row and ensure the two binomial coefficients are positive integers.",
+      "nonvacuity": "At (10,4,5), the coefficients are 210 and 252 and the gcd is 42. The prime 7 divides both coefficients.",
+      "quantifiers": "A single witness p must divide the gcd of the two coefficients associated with the same n, i and j.",
+      "scope_and_credit": "The row 28 example is given on p. 98. A399402 lists exceptional rows and reports its finite search, providing background credit to Paul J. Lee. https://users.renyi.hu/~p_erdos/1978-46.pdf#page=2 https://oeis.org/A399402",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06f9ab1684e6f5192c48dda6b0912f5507c24bf5a997fd02fe3dbf7b14fd8ffe",
+  "repository": "lean4human/L4H-20261215-012524-2504-ErdosSzekeresStrictBinomialPrimeExceptionsAreFinite",
+  "reviewer_operation": "site-review-oQVDEDy-xftMryEEmGpDMDms9zjtWYVmRlDvzujU3u0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sentence on printed p. 98 applies the strict inequality (5) of p. 97 to exactly the original half-row pairs with i ≥ 4 and predicts only finitely many incidental failures. An exceptional triple has no prime p > i dividing the gcd. If the exception set is finite, take N one larger than its greatest row, or N = 0 for the empty set. Conversely all failures of an eventual bound lie at n < N, each such row having finitely many pairs. Hence the Lean goal and the two manuscript statements express the entire conjecture and its negation means exceptions in arbitrarily large rows. The examples (16,2,6), (2048,2,713) and (10,3,5) lie outside the cutoff. The example (28,5,14) lies inside and is a single allowed exception. Printed p. 97 gives a different threshold p ≥ i in (4) and a separate uniform growth question for the gcd after (3). Paul Lee's Palomar theorem of_sq_lt gives p ≥ i under j² < n. The upstream erdos_szekeres_strengthening uses i ≥ 1 and so has a wider domain than the printed p. 98 sentence selected here. The limited results and finite OEIS evidence support context and credit for the present conjecture. https://users.renyi.hu/~p_erdos/1978-46.pdf#page=1 https://users.renyi.hu/~p_erdos/1978-46.pdf#page=2 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/699.lean#L57-L88 https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-27-000020&version=1 https://oeis.org/A399402",
+  "source_digest": "e169bc1e6b605d2b579e26fe8fac77caa26c8b509f48c651c0c1fcd2d723c2ef",
+  "target_id": "proposition"
+}
