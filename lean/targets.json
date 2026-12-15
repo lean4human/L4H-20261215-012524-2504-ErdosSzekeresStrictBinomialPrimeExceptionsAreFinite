@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3f126ab1cdcc631f1b78d6da68ea4a95e323e0fd71f1dc1747147309cbddacd5",
-      "source": {
-        "revision": "7d60869c6a370dc930948345d6469b880d632115",
-        "path": "README.md",
-        "sha256": "e169bc1e6b605d2b579e26fe8fac77caa26c8b509f48c651c0c1fcd2d723c2ef",
-        "authors": [
-          "Paul Erdős",
-          "George Szekeres"
-        ],
-        "locator": "Printed pp. 97–98, equation (5) and the sentence on incidental counterexamples from lower index four onward.",
-        "prior_credit": "Erdős and Szekeres posed the strict bound and identified the triple with row 28 and lower indices 5 and 14. Paul J. Lee records finite computations and known exceptions in OEIS A399402."
-      },
       "reading": {
         "en": {
           "statement": "Are there only finitely many admissible triples for which no prime $p$ satisfies both of the following conditions?\n$$\np>i \\quad\\text{and}\\quad p\\mid\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
@@ -36,7 +23,44 @@
           "title": "Erdős–Szekeres 关于较小下标从四起的严格公素因子界有限例外猜想",
           "value": "询问较小下标至少为四时，严格素因子界的例外是否会在某一行后绝迹。命题允许有限个例外，其清单仍可继续研究。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The cutoff includes i = 4 and the half-row includes j = n/2 for even n, or j = floor(n/2) for odd n. The endpoint n = 10, i = 4, j = 5 is admissible, as is n = 11, i = 4, j = 5. The reported i = 5, j = 14 example lies at the endpoint n = 28.",
+        "correspondence": {
+          "conclusion": "For every row on or above a single threshold N and every admissible pair, there is a prime p strictly greater than i that divides the gcd.",
+          "correspondence": "An integer j satisfies j ≤ n/2 in the original exactly when it is at most the natural-number quotient n / 2 in Lean. Every bounded collection of admissible rows has finitely many pairs, so one uniform eventual bound is equivalent in both directions to finiteness of exceptional triples.",
+          "definitions": "On p. 97, P(m,n) is the largest prime factor of the greatest common divisor of m and n. Lean uses Nat.choose for the binomial coefficients, Nat.gcd for their greatest common divisor, and Nat.Prime for the prime witness.",
+          "hypotheses": "The original half-row domain is 1 ≤ i < j ≤ n/2. The sentence on incidental exceptions specifies its restriction 4 ≤ i < j ≤ n/2 for this conjecture.",
+          "reviewer": "site-review-oQVDEDy-xftMryEEmGpDMDms9zjtWYVmRlDvzujU3u0",
+          "scope": "The review covers the strict-bound conjecture for i ≥ 4. The non-strict equation (4) concerns all 1 ≤ i < j ≤ n/2. The conjecture after (3) asks for a single h(n) tending to infinity and serving all pairs with 2 ≤ i < j ≤ n/2.",
+          "source_statement": "Printed p. 97 states the strict bound in (5). Printed p. 98 follows its examples for i = 2 and i = 3 with “For i ≥ 4 there should only be a few incidental counterexamples to (5).” https://users.renyi.hu/~p_erdos/1978-46.pdf#page=2"
+        },
+        "dependencies": "Reviewed printed pp. 97–98 from the fixed PDF, the fixed manuscript and Target.lean, the revision 3 management projection, the fixed Problem 699 index and Lean declaration, the Palomar v1 challenge and registry record, and OEIS A399402. Checked both languages with the supplied KaTeX 0.19.1. Lean was reviewed as source text. No local elaboration, proof replay or topic-repository CI acceptance was verified.",
+        "domains": "All row numbers, indices, the threshold and witness are natural numbers. The admissibility inequalities place both indices in the range of the usual positive binomial coefficients, and primality constrains the witness.",
+        "evidence": {
+          "audit_sha256": "4aebc71b611856a73a5e3285a2441a059aca8f6753b811b23f8b98c1f8d49481",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06f9ab1684e6f5192c48dda6b0912f5507c24bf5a997fd02fe3dbf7b14fd8ffe"
+        },
+        "nonvacuity": "For every n ≥ 10 the pair (4,5) is admissible. At (10,4,5) the gcd is 42 and p = 7 works. At (28,5,14) the gcd is 1080 with largest prime 5, so the exception forces any valid threshold above 28.",
+        "preparer": "site-publication-7d60869c6a370dc930948345d6469b880d632115",
+        "reviewer": "site-review-oQVDEDy-xftMryEEmGpDMDms9zjtWYVmRlDvzujU3u0",
+        "source_sha256": "e169bc1e6b605d2b579e26fe8fac77caa26c8b509f48c651c0c1fcd2d723c2ef",
+        "target_digest": "3f126ab1cdcc631f1b78d6da68ea4a95e323e0fd71f1dc1747147309cbddacd5"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed pp. 97–98, equation (5) and the sentence on incidental counterexamples from lower index four onward.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Szekeres posed the strict bound and identified the triple with row 28 and lower indices 5 and 14. Paul J. Lee records finite computations and known exceptions in OEIS A399402.",
+        "revision": "7d60869c6a370dc930948345d6469b880d632115",
+        "sha256": "e169bc1e6b605d2b579e26fe8fac77caa26c8b509f48c651c0c1fcd2d723c2ef"
+      },
+      "state": "ready",
+      "target_digest": "3f126ab1cdcc631f1b78d6da68ea4a95e323e0fd71f1dc1747147309cbddacd5"
     }
   }
 }
