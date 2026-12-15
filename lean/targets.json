@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012524-2504-ErdosSzekeresStrictBinomialPrimeExceptionsAreFinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3f126ab1cdcc631f1b78d6da68ea4a95e323e0fd71f1dc1747147309cbddacd5",
+      "source": {
+        "revision": "164fea319dc7a0016792afe8be262db8af5def54",
+        "path": "README.md",
+        "sha256": "cd3b3b7c7279a60b4488dcbecf1a5313b1e49b73c7ad5803003ff5e8f4189586",
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed pp. 97–98, equation (5) and the sentence on incidental counterexamples from lower index four onward.",
+        "prior_credit": "Erdős and Szekeres posed the strict bound and identified the triple with row 28 and lower indices 5 and 14. Paul J. Lee records finite computations and known exceptions in OEIS A399402."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there only finitely many admissible triples for which no prime $p$ satisfies both of the following conditions?\n$$\np>i \\quad\\text{and}\\quad p\\mid\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
+          "title": "Erdős–Szekeres finiteness conjecture for strict common-prime exceptions from lower index four",
+          "value": "It asks whether failures of the strict prime bound in the higher-index range stop after some row. The formulation leaves the exceptional triples to be determined."
+        },
+        "zh": {
+          "statement": "在符合条件的三元组中，是否只有有限个三元组找不到满足下列条件的素数 $p$？\n$$\np>i,\\qquad p\\mid\\gcd\\!\\left(\\binom{n}{i},\\binom{n}{j}\\right)\n$$",
+          "title": "Erdős–Szekeres 关于较小下标从四起的严格公素因子界有限例外猜想",
+          "value": "询问较小下标至少为四时，严格素因子界的例外是否会在某一行后绝迹。命题允许有限个例外，其清单仍可继续研究。"
+        }
+      }
+    }
+  }
 }
